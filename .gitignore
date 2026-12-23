@@ -1,0 +1,18 @@
+# Fichiers contenant des informations privées
+.env
+.env.*
+!.env.example
+
+# Dépendances et fichiers temporaires
+/vendor/
+/node_modules/
+*.log
+*.tmp
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+
+# Paramètres locaux de l'éditeur
+.vscode/
+.idea/

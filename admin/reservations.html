@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Réservations - Administration Royal Azur Hotel
+  </title>
+  <link href="style-admin.css?v=3" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="admin-layout">
+   <aside class="sidebar">
+    <div class="brand">
+     <div class="couronne">
+      ♛
+     </div>
+     <h1>
+      ROYAL AZUR
+      <br/>
+      HOTEL
+     </h1>
+     <p>
+      Espace administrateur
+     </p>
+    </div>
+    <nav aria-label="Menu administration">
+     <a class="" href="index.html">
+      <span class="icone">
+       ⌂
+      </span>
+      Tableau de bord
+     </a>
+     <a class="active" href="reservations.html">
+      <span class="icone">
+       ▦
+      </span>
+      Réservations
+     </a>
+     <a class="" href="chambres.html">
+      <span class="icone">
+       ▰
+      </span>
+      Chambres
+     </a>
+     <a class="" href="clients.html">
+      <span class="icone">
+       ♙
+      </span>
+      Clients
+     </a>
+     <a class="" href="messages.html">
+      <span class="icone">
+       ✉
+      </span>
+      Messages
+     </a>
+     <a class="" href="statistiques.html">
+      <span class="icone">
+       ▥
+      </span>
+      Statistiques
+     </a>
+     <a class="" href="parametres.html">
+      <span class="icone">
+       ⚙
+      </span>
+      Paramètres
+     </a>
+    </nav>
+    <a class="retour" href="../index.php">
+     ↩ Retour au site public
+    </a>
+   </aside>
+   <div class="contenu">
+    <header class="topbar">
+     <h2>
+      Réservations
+     </h2>
+     <div class="profil">
+      <span class="avatar">
+       A
+      </span>
+      Administrateur
+     </div>
+    </header>
+    <main class="interieur">
+     <p class="soustitre">
+      Consultez les demandes de séjour et leurs statuts.
+     </p>
+     <div class="outils">
+      <a class="bouton" href="../reservation.php">
+       + Ouvrir le formulaire de réservation
+      </a>
+      <a class="bouton secondaire" href="index.html">
+       Retour au tableau de bord
+      </a>
+     </div>
+     <section class="panneau">
+      <h3>
+       Liste des réservations
+      </h3>
+      <div class="table-scroll">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           N°
+          </th>
+          <th>
+           Client
+          </th>
+          <th>
+           Chambre
+          </th>
+          <th>
+           Arrivée
+          </th>
+          <th>
+           Départ
+          </th>
+          <th>
+           Statut
+          </th>
+         </tr>
+        </thead>
+        <tbody>
+         <tr>
+          <td>
+           R001
+          </td>
+          <td>
+           Amine El Fassi
+          </td>
+          <td>
+           Suite Royale
+          </td>
+          <td>
+           10/01/2027
+          </td>
+          <td>
+           14/01/2027
+          </td>
+          <td>
+           <span class="statut ok">
+            Confirmée
+           </span>
+          </td>
+         </tr>
+         <tr>
+          <td>
+           R002
+          </td>
+          <td>
+           Sara Benali
+          </td>
+          <td>
+           Confort
+          </td>
+          <td>
+           12/01/2027
+          </td>
+          <td>
+           15/01/2027
+          </td>
+          <td>
+           <span class="statut ok">
+            Confirmée
+           </span>
+          </td>
+         </tr>
+         <tr>
+          <td>
+           R003
+          </td>
+          <td>
+           Youssef Idrissi
+          </td>
+          <td>
+           Standard
+          </td>
+          <td>
+           15/01/2027
+          </td>
+          <td>
+           17/01/2027
+          </td>
+          <td>
+           <span class="statut">
+            En attente
+           </span>
+          </td>
+         </tr>
+         <tr>
+          <td>
+           R004
+          </td>
+          <td>
+           Leïla Karim
+          </td>
+          <td>
+           Suite Royale
+          </td>
+          <td>
+           18/01/2027
+          </td>
+          <td>
+           20/01/2027
+          </td>
+          <td>
+           <span class="statut non">
+            Annulée
+           </span>
+          </td>
+         </tr>
+        </tbody>
+       </table>
+      </div>
+     </section>
+     <p class="note-bas">
+      Données affichées à titre d'exemple. Cet espace sera connecté à PHP et à MySQL lors des prochaines étapes.
+     </p>
+    </main>
+   </div>
+  </div>
+ </body>
+</html>

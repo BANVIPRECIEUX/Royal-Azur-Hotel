@@ -1,0 +1,77 @@
+
+:root {--bleu:#102b4e;--fonce:#071d35;--or:#d4a63a;--clair:#f5f7fa;--bord:#e0e6ee;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f7fa;color:#102b4e;font-family:Arial,sans-serif;line-height:1.5}
+a{text-decoration:none;color:inherit}
+.admin-layout{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.sidebar{background:linear-gradient(165deg,#102b4e,#071d35);color:white;padding:30px 14px;display:flex;flex-direction:column;gap:25px}
+.brand{text-align:center;padding:6px 8px 14px}
+.brand .couronne{font-size:42px;color:var(--or);line-height:1.1}
+.brand h1{font-family:Georgia,serif;color:#e8c16f;font-size:23px;line-height:1.13;margin:8px 0}
+.brand p{font-size:13px;color:#cbd8e6;margin:14px 0 0}
+.sidebar nav{display:flex;flex-direction:column;gap:6px}
+.sidebar nav a{padding:12px 14px;border-radius:9px;font-size:14px;display:flex;gap:11px;align-items:center}
+.sidebar nav a:hover,.sidebar nav a.active{background:var(--or);color:#071d35;font-weight:bold}
+.sidebar nav .icone{width:24px;text-align:center;font-size:19px}
+.sidebar .retour{margin-top:auto;border-top:1px solid #44617c;padding:20px 13px 0;font-size:14px;color:#dce6ef}
+.contenu{min-width:0}
+.topbar{background:#fff;min-height:74px;padding:18px 32px;border-bottom:1px solid var(--bord);display:flex;justify-content:space-between;align-items:center;gap:15px}
+.topbar h2{font-family:Georgia,serif;font-size:29px;margin:0}
+.profil{display:flex;gap:12px;align-items:center;font-weight:bold;font-size:13px}
+.avatar{background:var(--bleu);color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center}
+.interieur{padding:24px 28px 45px;max-width:1500px;margin:auto}
+.banniere{color:white;background:linear-gradient(90deg,rgba(10,30,54,.92),rgba(10,30,54,.5)),url('../images/hotel.jpg') center/cover;border-radius:13px;min-height:165px;display:flex;align-items:center;padding:30px;margin-bottom:24px}
+.banniere h3{font-family:Georgia,serif;font-size:29px;margin:0 0 4px}
+.banniere p{margin:0;color:#e2e8f0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.kpi{border:1px solid var(--bord);background:white;border-radius:12px;padding:20px;box-shadow:0 5px 18px #102b4e0a}
+.kpi .symbole{font-size:25px;float:right;color:#b88720}
+.kpi strong{font-size:32px;display:block}
+.kpi p{color:#52647d;margin:0;font-size:14px}
+.grille{display:grid;grid-template-columns:1fr 1.35fr;gap:20px}
+.panneau{background:white;border-radius:12px;border:1px solid var(--bord);padding:23px;box-shadow:0 5px 18px #102b4e0a;min-width:0}
+.panneau h3{font-size:20px;margin:0 0 17px;font-family:Georgia,serif}
+.panneau.large{grid-column:1/-1}
+.stat-visuel{display:flex;align-items:center;justify-content:center;gap:25px;flex-wrap:wrap;min-height:220px}
+.anneau{width:172px;height:172px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--or) 0 75%,#e7edf5 75% 100%)}
+.anneau > div{width:117px;height:117px;border-radius:50%;background:white;display:grid;place-content:center;text-align:center}
+.anneau strong{font-size:33px}
+.anneau span{font-size:13px;color:#52647d}
+.legende p{font-size:14px;margin:12px 0}
+.point{display:inline-block;width:13px;height:13px;border-radius:3px;background:var(--or);margin-right:9px}
+.point.clair{background:#e7edf5}
+.table-scroll{width:100%;overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;min-width:650px}
+th{background:#102b4e;color:white;font-weight:bold;padding:12px 13px;white-space:nowrap}
+th:first-child{border-radius:6px 0 0 6px}th:last-child{border-radius:0 6px 6px 0}
+td{border-bottom:1px solid #e5eaf1;padding:12px 13px;white-space:nowrap}
+.statut{display:inline-block;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:bold;background:#fff2cc;color:#805b04}
+.statut.ok{background:#dff4e6;color:#176c39}.statut.non{background:#fce7e7;color:#a02727}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.action{background:var(--bleu);color:white;padding:17px 14px;border-radius:9px;font-weight:bold;font-size:14px;text-align:center}
+.action:nth-child(even){background:var(--or);color:var(--fonce)}
+.action:hover{filter:brightness(1.1)}
+.soustitre{margin:0 0 20px;color:#536580;font-size:14px}
+.bandeau-info{background:#edf4fb;border-left:3px solid var(--or);padding:13px 16px;border-radius:8px;color:#486079;font-size:13px;margin:0 0 20px}
+.outils{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.bouton{display:inline-block;background:var(--or);border:0;color:var(--fonce);padding:11px 16px;border-radius:7px;font-weight:bold;font-size:14px;cursor:pointer}
+.bouton.secondaire{background:#edf2f8;color:var(--bleu)}
+.cartes-chambres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.carte-chambre{overflow:hidden;background:#fff;border:1px solid var(--bord);border-radius:12px;box-shadow:0 5px 18px #102b4e0a}
+.carte-chambre img{width:100%;height:180px;object-fit:cover;display:block}
+.carte-chambre .detail{padding:19px}
+.carte-chambre h3{margin:0 0 10px}.carte-chambre p{color:#536580;margin:8px 0;font-size:14px}
+.carte-chambre strong{color:#b38323;font-size:21px}
+.liste-messages{display:grid;gap:15px}
+.message{padding:20px;border:1px solid var(--bord);border-radius:10px;background:white}
+.message .entete{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.message h3{margin:0;font-size:17px}.message p{color:#536580;font-size:14px;margin:10px 0 0}
+.champs{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
+.champ{display:grid;gap:7px;font-size:14px;font-weight:bold}
+.champ input,.champ select,.champ textarea{border:1px solid #cbd5e1;border-radius:7px;padding:12px;background:white;font:inherit;color:var(--bleu)}
+.champ.large{grid-column:1/-1}
+.note-bas{color:#64748b;font-size:12px;margin-top:18px}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.actions{grid-template-columns:repeat(2,1fr)}.cartes-chambres{grid-template-columns:repeat(2,1fr)}.grille{grid-template-columns:1fr}}
+@media(max-width:760px){.admin-layout{grid-template-columns:1fr}.sidebar{padding:12px;gap:8px}.brand{padding:4px}.brand .couronne{font-size:27px}.brand h1{font-size:18px;margin:0}.brand p{display:none}.sidebar nav{flex-direction:row;overflow:auto;gap:6px}.sidebar nav a{white-space:nowrap;padding:9px}.sidebar .retour{margin:0;padding:8px;border:0}.topbar{padding:15px}.topbar h2{font-size:23px}.interieur{padding:15px}.banniere{min-height:140px;padding:20px}.banniere h3{font-size:23px}.cartes-chambres{grid-template-columns:1fr}}
+@media(max-width:430px){.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:14px}.kpi strong{font-size:24px}.actions{grid-template-columns:1fr}.champs{grid-template-columns:1fr}.champ.large{grid-column:auto}}

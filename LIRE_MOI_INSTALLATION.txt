@@ -1,0 +1,17 @@
+ROYAL AZUR HOTEL - INSTALLATION
+
+1. Fermez Chrome et VS Code si le projet est ouvert.
+2. Dans C:\xampp\htdocs\DevWeb\, renommez l'ancien dossier hotel_php en hotel_php_sauvegarde.
+3. Copiez le dossier hotel_php de cette archive dans C:\xampp\htdocs\DevWeb\.
+4. Demarrez Apache dans XAMPP.
+5. Site : http://localhost/DevWeb/hotel_php/
+6. Admin : http://localhost/DevWeb/hotel_php/admin/
+   Lien direct : http://localhost/DevWeb/hotel_php/admin/index.html
+7. Si besoin : Ctrl+F5 dans Chrome pour recharger les styles.
+
+Si le dossier est nomme hotel_phps, remplacez hotel_php dans les URLs.
+Pour tester le CSS : http://localhost/DevWeb/hotel_php/css/style.css
+
+ATTENTION : l'administration est une maquette non protegee. Aucun utilisateur
+ne doit la mettre sur internet avant d'ajouter une vraie connexion admin.
+Les formulaires publics sont des maquettes sans enregistrement.
