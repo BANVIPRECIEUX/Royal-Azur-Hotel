@@ -1,17 +1,23 @@
-ROYAL AZUR HOTEL - INSTALLATION
+ROYAL AZUR HOTEL — Installation locale sans écraser la copie actuelle
 
-1. Fermez Chrome et VS Code si le projet est ouvert.
-2. Dans C:\xampp\htdocs\DevWeb\, renommez l'ancien dossier hotel_php en hotel_php_sauvegarde.
-3. Copiez le dossier hotel_php de cette archive dans C:\xampp\htdocs\DevWeb\.
-4. Demarrez Apache dans XAMPP.
-5. Site : http://localhost/DevWeb/hotel_php/
-6. Admin : http://localhost/DevWeb/hotel_php/admin/
-   Lien direct : http://localhost/DevWeb/hotel_php/admin/index.html
-7. Si besoin : Ctrl+F5 dans Chrome pour recharger les styles.
+1. Décompresser ailleurs. Si hotel_php existe déjà, garder une copie de sauvegarde.
+   Copier ensuite le contenu du dossier hotel_php dans C:\xampp\htdocs\DevWeb\hotel_php\
+   Si ce dossier est un dépôt Git, ne pas toucher à son dossier .git.
+2. Démarrer Apache et MySQL dans XAMPP.
+3. Dans phpMyAdmin, créer une base vide hotel_royal_azur (utf8mb4_unicode_ci).
+   La sélectionner, puis Importer -> choisir sql/base.sql -> Exécuter une seule fois.
+4. Site : http://localhost/DevWeb/hotel_php/
+   Admin : http://localhost/DevWeb/hotel_php/admin/reservations.php
 
-Si le dossier est nomme hotel_phps, remplacez hotel_php dans les URLs.
-Pour tester le CSS : http://localhost/DevWeb/hotel_php/css/style.css
+Voir README.md pour le compte de démonstration. Les 10 exemples sont déjà inclus.
+La base royal_azur_hotel initiale n’est ni utilisée ni supprimée.
 
-ATTENTION : l'administration est une maquette non protegee. Aucun utilisateur
-ne doit la mettre sur internet avant d'ajouter une vraie connexion admin.
-Les formulaires publics sont des maquettes sans enregistrement.
+POUR GITHUB ET CLASSROOM
+- Après le test XAMPP, ouvrir le dépôt local déjà relié à GitHub.
+- Copier le contenu du dossier hotel_php dans le dépôt local, sans toucher à .git.
+- Si un ancien test_connexion.php se trouve dans le dépôt, retirer seulement ce fichier de test.
+- Vérifier git status. Ne pas ajouter de ZIP, de fichier .env, d’identifiants réels ou de données privées.
+- Dans ce dépôt : git add -A, puis git commit -m "Finalise Royal Azur Hotel", puis git push origin main.
+- Ouvrir https://github.com/BANVIPRECIEUX/Royal-Azur-Hotel en navigation privée et vérifier les fichiers.
+- Un membre du groupe remet séparément sur Classroom le groupe, les noms des membres, la description,
+  l’URL du dépôt et le compte de test demandé. Ne saisir que les identifiants de démonstration.

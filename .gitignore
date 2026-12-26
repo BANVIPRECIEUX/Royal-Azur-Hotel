@@ -16,3 +16,10 @@
 # Paramètres locaux de l'éditeur
 .vscode/
 .idea/
+# Configuration et données de développement
+.env
+.env.*
+*.local.php
+*.log
+*.zip
+.vscode/

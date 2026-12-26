@@ -75,3 +75,6 @@ td{border-bottom:1px solid #e5eaf1;padding:12px 13px;white-space:nowrap}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.actions{grid-template-columns:repeat(2,1fr)}.cartes-chambres{grid-template-columns:repeat(2,1fr)}.grille{grid-template-columns:1fr}}
 @media(max-width:760px){.admin-layout{grid-template-columns:1fr}.sidebar{padding:12px;gap:8px}.brand{padding:4px}.brand .couronne{font-size:27px}.brand h1{font-size:18px;margin:0}.brand p{display:none}.sidebar nav{flex-direction:row;overflow:auto;gap:6px}.sidebar nav a{white-space:nowrap;padding:9px}.sidebar .retour{margin:0;padding:8px;border:0}.topbar{padding:15px}.topbar h2{font-size:23px}.interieur{padding:15px}.banniere{min-height:140px;padding:20px}.banniere h3{font-size:23px}.cartes-chambres{grid-template-columns:1fr}}
 @media(max-width:430px){.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:14px}.kpi strong{font-size:24px}.actions{grid-template-columns:1fr}.champs{grid-template-columns:1fr}.champ.large{grid-column:auto}}
+
+.grille-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1rem}
+.grille-stats .carte-stat {margin:0}

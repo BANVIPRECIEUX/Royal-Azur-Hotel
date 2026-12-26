@@ -972,3 +972,6 @@ body > main > .chambres > .section-centre > .liste-chambres > .fiche-chambre > .
     grid-column: 1;
   }
 }
+
+.formulaire-contact .message-formulaire, .bloc-formulaire .message-formulaire {margin-bottom: 1rem;}
+header nav .btn-reserver, header nav .btn-reserver.active { color: #192738; }
