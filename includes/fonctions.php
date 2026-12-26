@@ -30,7 +30,7 @@ function dateIsoValide(string $date): bool
 
 function prix($montant): string
 {
-    return number_format((float) $montant, 2, ',', ' ') . ' €';
+    return number_format((float) $montant, 2, ',', ' ') . ' DH';
 }
 
 function photoChambre(?string $chemin): string

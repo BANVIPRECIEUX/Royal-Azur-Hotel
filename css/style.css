@@ -975,3 +975,24 @@ body > main > .chambres > .section-centre > .liste-chambres > .fiche-chambre > .
 
 .formulaire-contact .message-formulaire, .bloc-formulaire .message-formulaire {margin-bottom: 1rem;}
 header nav .btn-reserver, header nav .btn-reserver.active { color: #192738; }
+
+.alerte-reservation {
+    background: #fff;
+    padding: 0.85rem 1rem;
+    border: 2px solid;
+    border-radius: 0.5rem;
+    margin: 0.75rem 0;
+}
+.alerte-reservation.erreur { border-color: #b91c1c; color: #8b1717; }
+.alerte-reservation.succes { border-color: #267341; color: #205833; }
+.alerte-reservation p { color: inherit; }
+#disponibilites-reservation ul { padding-inline-start: 1.5rem; }
+.lien-autres-dates {
+    color: #264d70;
+    font: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    text-decoration: underline;
+    cursor: pointer;
+}

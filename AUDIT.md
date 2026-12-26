@@ -24,3 +24,10 @@ Livrable scolaire pour un serveur local. Retirer le compte de démonstration, do
 - Import dans une base MariaDB 11.8 vide : 5 tables, 10 réservations, 4 chambres, 3 types, 1 admin. Les cinq SELECT du cours passent.
 - La requête de disponibilité renvoie zéro chambre Standard sur un séjour qui chevauche une réservation, et une chambre si l’arrivée coïncide avec le départ.
 - Le hash du compte admin correspond au mot de passe de démonstration avec password_verify. Le parcours HTTP complet du nouveau ZIP reste à vérifier dans XAMPP ; l’environnement de contrôle n’a pas permis de démarrer le serveur MariaDB en mode réseau.
+
+La suppression des messages est également protégée par session admin, confirmation et jeton CSRF. Le compte de démonstration simplifié ne doit jamais rester actif sur un service en ligne.
+
+## Mise à jour : 15 chambres et disponibilité en direct
+- Nouvel import et migration relancée deux fois sur MariaDB : 5 chambres par type, dix demandes de démonstration et données locales de contrôle conservées.
+- Parcours HTTP sur PHP 8.4 et MariaDB : connexion membre, cinq demandes Standard pour les mêmes dates, sixième refusée, premières dates de remplacement, historique client et filtre administrateur.
+- Le ZIP ne remplace aucune donnée locale par lui-même. Base existante : importer seulement `sql/mise_a_jour.sql`. Rejouer le test dans XAMPP avant la présentation.

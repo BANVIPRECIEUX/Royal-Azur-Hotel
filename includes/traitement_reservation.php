@@ -1,6 +1,8 @@
 <?php
 
 require_once __DIR__ . '/session.php';
+require_once __DIR__ . '/fonctions.php';
+require_once __DIR__ . '/disponibilites.php';
 
 $_SESSION['csrf_reservation'] ??= bin2hex(random_bytes(32));
 $confirmation = $_SESSION['confirmation_reservation'] ?? '';
@@ -20,15 +22,6 @@ $erreur = '';
 function eReservation(string $texte): string
 {
     return htmlspecialchars($texte, ENT_QUOTES, 'UTF-8');
-}
-
-function dateReservationValide(string $date): bool
-{
-    if (!preg_match('/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/D', $date, $m)) {
-        return false;
-    }
-
-    return checkdate((int) $m[2], (int) $m[3], (int) $m[1]);
 }
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
@@ -54,8 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $personnes = filter_var($valeurs['personnes'], FILTER_VALIDATE_INT);
     $arrivee = $valeurs['arrivee'];
     $depart = $valeurs['depart'];
-    $aujourdhui = (new DateTimeImmutable('now', new DateTimeZone('Africa/Casablanca')))
-        ->format('Y-m-d');
+    $aujourdhui = dateHotel()->format('Y-m-d');
 
     if (!is_string($jeton) || !hash_equals($_SESSION['csrf_reservation'], $jeton)) {
         $erreur = 'Le formulaire a expiré. Actualisez la page et réessayez.';
@@ -84,35 +76,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             // Traiter une demande à la fois pour un même type de chambre.
             $requeteType = $pdo->prepare(
-                'SELECT capacite FROM types_chambres WHERE id = :type FOR UPDATE'
+                'SELECT capacite, tarif_nuit FROM types_chambres WHERE id = :type FOR UPDATE'
             );
             $requeteType->execute(['type' => $typeId]);
-            $capacite = $requeteType->fetchColumn();
+            $type = $requeteType->fetch();
 
-            if ($capacite === false || $personnes > (int) $capacite) {
+            if ($type === false || $personnes > (int) $type['capacite']) {
                 throw new DomainException('Ce type de chambre ne convient pas au nombre de personnes.');
             }
 
-            // Une chambre est libre si aucune réservation active ne chevauche le séjour.
-            $requeteChambre = $pdo->prepare(
-                "SELECT c.id FROM chambres c
-                 WHERE c.type_chambre_id = :type
-                 AND NOT EXISTS (
-                     SELECT 1 FROM reservations r
-                     WHERE r.chambre_id = c.id
-                       AND r.statut IN ('en_attente', 'confirmee')
-                       AND r.date_arrivee < :depart
-                       AND r.date_depart > :arrivee
-                 )
-                 ORDER BY c.numero
-                 LIMIT 1"
-            );
-            $requeteChambre->execute([
-                'type' => $typeId,
-                'depart' => $depart,
-                'arrivee' => $arrivee,
-            ]);
-            $chambreId = $requeteChambre->fetchColumn();
+            $libres = chambresDisponibles($pdo, $arrivee, $depart, $typeId);
+            $chambreId = $libres[0]['id'] ?? false;
 
             if ($chambreId === false) {
                 throw new DomainException('Aucune chambre de ce type n’est disponible pour ces dates.');
@@ -121,8 +95,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $insertion = $pdo->prepare(
                 'INSERT INTO reservations
                     (chambre_id, utilisateur_id, nom_client, email_client, date_arrivee,
-                     date_depart, nb_personnes, demande_speciale)
-                 VALUES (:chambre, :utilisateur, :nom, :email, :arrivee, :depart, :personnes, :demande)'
+                     date_depart, nb_personnes, tarif_nuit_applique, demande_speciale)
+                 VALUES (:chambre, :utilisateur, :nom, :email, :arrivee, :depart, :personnes, :tarif, :demande)'
             );
             $insertion->execute([
                 'chambre' => $chambreId,
@@ -132,13 +106,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'arrivee' => $arrivee,
                 'depart' => $depart,
                 'personnes' => $personnes,
+                'tarif' => $type['tarif_nuit'],
                 'demande' => $valeurs['demande'] === '' ? null : $valeurs['demande'],
             ]);
 
             $reference = $pdo->lastInsertId();
             $pdo->commit();
 
-            $_SESSION['confirmation_reservation'] = 'Demande enregistrée. Référence : ' . $reference;
+            $nuits = (new DateTimeImmutable($arrivee))->diff(new DateTimeImmutable($depart))->days;
+            $total = $nuits * (float) $type['tarif_nuit'];
+            $_SESSION['confirmation_reservation'] = 'Référence : ' . $reference
+                . '. Statut : En attente de confirmation. Montant à régler à l’hôtel : ' . prix($total) . '.';
             header('Location: reservation.php', true, 303);
             exit;
         } catch (DomainException $exception) {

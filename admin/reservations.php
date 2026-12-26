@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/session.php';
+require_once __DIR__ . '/../includes/fonctions.php';
 header('Cache-Control: no-store');
 require_once __DIR__ . '/../includes/connexion.php';
 
@@ -34,12 +35,33 @@ function dateAfficheeReservation(string $date): string
     return implode('/', array_reverse(explode('-', $date)));
 }
 
+function delaiAvantArrivee(string $date, string $statut, DateTimeImmutable $aujourdhui): string
+{
+    if ($statut === 'annulee' || !dateAdminReservation($date)) {
+        return '—';
+    }
+
+    $arrivee = new DateTimeImmutable($date, $aujourdhui->getTimezone());
+    $jours = (int) $aujourdhui->diff($arrivee)->format('%r%a');
+
+    if ($jours < 0) {
+        return $statut === 'en_attente' ? 'En retard' : 'Date d’arrivée passée';
+    }
+    if ($jours === 0) {
+        return 'Aujourd’hui';
+    }
+
+    return 'Dans ' . $jours . ($jours === 1 ? ' jour' : ' jours');
+}
+
 function retourAdminReservation(string $message, string $type = 'ok', string $suite = ''): void
 {
     $_SESSION['hotel_reservation_flash'] = ['message' => $message, 'type' => $type];
     header('Location: reservations.php' . $suite, true, 303);
     exit;
 }
+
+$aujourdhui = new DateTimeImmutable('today', new DateTimeZone('Africa/Casablanca'));
 
 $statuts = [
     'en_attente' => ['En attente', ''],
@@ -198,6 +220,9 @@ $reservations = [];
 $page = 1;
 $pages = 1;
 $total = 0;
+$statutDemande = $_GET['statut'] ?? '';
+$filtreStatut = is_string($statutDemande) && isset($statuts[$statutDemande]) ? $statutDemande : '';
+$paginationFiltre = $filtreStatut !== '' ? '&statut=' . rawurlencode($filtreStatut) : '';
 
 if ($estAdmin) {
     $idModification = entierAdminReservation($_GET['modifier'] ?? null);
@@ -228,21 +253,31 @@ if ($estAdmin) {
     }
     unset($_SESSION['hotel_reservation_saisie']);
 
-    $compteur = $pdo->prepare('SELECT COUNT(*) FROM reservations');
+    $conditionStatut = $filtreStatut !== '' ? ' WHERE r.statut = :statut' : '';
+    $compteur = $pdo->prepare('SELECT COUNT(*) FROM reservations r' . $conditionStatut);
+    if ($filtreStatut !== '') {
+        $compteur->bindValue(':statut', $filtreStatut, PDO::PARAM_STR);
+    }
     $compteur->execute();
     $total = (int) $compteur->fetchColumn();
-    $taille = 5;
+    $taille = 10;
     $pages = max(1, (int) ceil($total / $taille));
     $page = min(entierAdminReservation($_GET['page'] ?? null) ?? 1, $pages);
 
     $requete = $pdo->prepare(
         'SELECT r.id, r.nom_client, r.date_arrivee, r.date_depart, r.statut,
-                c.numero, t.nom AS type_chambre
+                c.numero, t.nom AS type_chambre,
+                DATEDIFF(r.date_depart,r.date_arrivee) AS nuits,
+                r.tarif_nuit_applique AS prix_nuit,
+                DATEDIFF(r.date_depart,r.date_arrivee) * r.tarif_nuit_applique AS total
          FROM reservations r
          JOIN chambres c ON c.id = r.chambre_id
-         JOIN types_chambres t ON t.id = c.type_chambre_id
-         ORDER BY r.id DESC LIMIT :limite OFFSET :debut'
+         JOIN types_chambres t ON t.id = c.type_chambre_id'
+        . $conditionStatut . ' ORDER BY r.id DESC LIMIT :limite OFFSET :debut'
     );
+    if ($filtreStatut !== '') {
+        $requete->bindValue(':statut', $filtreStatut, PDO::PARAM_STR);
+    }
     $requete->bindValue(':limite', $taille, PDO::PARAM_INT);
     $requete->bindValue(':debut', ($page - 1) * $taille, PDO::PARAM_INT);
     $requete->execute();
@@ -266,6 +301,7 @@ if ($estAdmin) {
         .actions-reservation { display: flex; flex-wrap: wrap; gap: .4rem; }
         .actions-reservation .bouton { padding: .45rem .65rem; }
         .notification-admin { margin-bottom: 1rem; }
+        .filtre-reservations { margin-bottom: 1rem; }
     </style>
 </head>
 <body>
@@ -354,7 +390,7 @@ if ($estAdmin) {
                             <textarea id="demande" name="demande" maxlength="1000"><?= eAdminReservation((string) $saisie['demande']) ?></textarea>
                             <div class="outils">
                                 <button class="bouton" type="submit">Enregistrer</button>
-                                <a class="bouton secondaire" href="reservations.php">Annuler</a>
+                                <a class="bouton secondaire" href="reservations.php">Retour sans enregistrer</a>
                             </div>
                         </form>
                     </section>
@@ -374,23 +410,46 @@ if ($estAdmin) {
 
                 <section class="panneau">
                     <h3>Liste des réservations (<?= $total ?>)</h3>
+                    <form method="get" action="reservations.php" class="outils filtre-reservations" aria-label="Filtrer les réservations">
+                        <label for="filtre-statut">Statut</label>
+                        <select id="filtre-statut" name="statut">
+                            <option value="">Toutes</option>
+                            <?php foreach (['en_attente' => 'En attente', 'confirmee' => 'Confirmées', 'annulee' => 'Annulées'] as $cle => $libelle): ?>
+                                <option value="<?= eAdminReservation($cle) ?>"<?= $filtreStatut === $cle ? ' selected' : '' ?>><?= eAdminReservation($libelle) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <button class="bouton secondaire" type="submit">Filtrer</button>
+                    </form>
                     <div class="table-scroll">
                         <table>
                             <thead>
-                                <tr><th>N°</th><th>Client</th><th>Chambre</th><th>Arrivée</th><th>Départ</th><th>Statut</th><th>Actions</th></tr>
+                                <tr><th>N°</th><th>Client</th><th>Chambre</th><th>Arrivée</th><th>Avant l’arrivée</th><th>Départ</th><th>Nuits</th><th>Tarif / nuit</th><th>À régler</th><th>Statut</th><th>Actions</th></tr>
                             </thead>
                             <tbody>
                                 <?php if (!$reservations): ?>
-                                    <tr><td colspan="7">Aucune réservation enregistrée.</td></tr>
+                                    <tr><td colspan="11"><?= $filtreStatut === '' ? 'Aucune réservation enregistrée.' : 'Aucune réservation avec ce statut.' ?></td></tr>
                                 <?php endif; ?>
                                 <?php foreach ($reservations as $reservation): ?>
-                                    <?php $badge = $statuts[$reservation['statut']] ?? ['Inconnu', '']; ?>
+                                    <?php
+                                    $badge = $statuts[$reservation['statut']] ?? ['Inconnu', ''];
+                                    $delai = delaiAvantArrivee($reservation['date_arrivee'], $reservation['statut'], $aujourdhui);
+                                    ?>
                                     <tr>
                                         <td>R<?= str_pad((string) $reservation['id'], 3, '0', STR_PAD_LEFT) ?></td>
                                         <td><?= eAdminReservation($reservation['nom_client']) ?></td>
                                         <td><?= eAdminReservation($reservation['type_chambre']) ?> · <?= eAdminReservation($reservation['numero']) ?></td>
                                         <td><?= eAdminReservation(dateAfficheeReservation($reservation['date_arrivee'])) ?></td>
+                                        <td>
+                                            <?php if ($delai === 'En retard'): ?>
+                                                <span class="statut non">En retard</span>
+                                            <?php else: ?>
+                                                <?= eAdminReservation($delai) ?>
+                                            <?php endif; ?>
+                                        </td>
                                         <td><?= eAdminReservation(dateAfficheeReservation($reservation['date_depart'])) ?></td>
+                                        <td><?= (int) $reservation['nuits'] ?></td>
+                                        <td><?= $reservation['prix_nuit'] !== null ? e(prix($reservation['prix_nuit'])) : '—' ?></td>
+                                        <td><?= $reservation['statut'] === 'annulee' ? '—' : ($reservation['total'] !== null ? e(prix($reservation['total'])) : '—') ?></td>
                                         <td><span class="statut <?= eAdminReservation($badge[1]) ?>"><?= eAdminReservation($badge[0]) ?></span></td>
                                         <td><div class="actions-reservation">
                                             <a class="bouton secondaire" href="?modifier=<?= (int) $reservation['id'] ?>">Modifier</a>
@@ -403,11 +462,11 @@ if ($estAdmin) {
                     </div>
                     <nav class="outils" aria-label="Pagination des réservations">
                         <?php if ($page > 1): ?>
-                            <a class="bouton secondaire" href="?page=<?= $page - 1 ?>">Page précédente</a>
+                            <a class="bouton secondaire" href="?page=<?= $page - 1 ?><?= eAdminReservation($paginationFiltre) ?>">Page précédente</a>
                         <?php endif; ?>
                         <span>Page <?= $page ?> sur <?= $pages ?></span>
                         <?php if ($page < $pages): ?>
-                            <a class="bouton secondaire" href="?page=<?= $page + 1 ?>">Page suivante</a>
+                            <a class="bouton secondaire" href="?page=<?= $page + 1 ?><?= eAdminReservation($paginationFiltre) ?>">Page suivante</a>
                         <?php endif; ?>
                     </nav>
                 </section>

@@ -1,3 +1,4 @@
+<?php require_once __DIR__ . '/includes/session.php'; ?>
 <!DOCTYPE html>
 <html lang="fr">
 
@@ -8,6 +9,7 @@
         Restaurants - Royal Azur Hotel
     </title>
     <link href="css/style.css?v=3" rel="stylesheet" />
+    <link rel="stylesheet" href="css/compte.css?v=1">
 </head>
 
 <body>

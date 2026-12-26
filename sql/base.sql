@@ -41,7 +41,18 @@ INSERT INTO `chambres` (`id`, `numero`, `type_chambre_id`) VALUES
 (1, '101', 1),
 (2, '102', 2),
 (3, '104', 2),
-(4, '201', 3);
+(4, '201', 3),
+(5, '105', 1),
+(6, '106', 1),
+(7, '107', 1),
+(8, '108', 1),
+(9, '109', 2),
+(10, '110', 2),
+(11, '111', 2),
+(12, '202', 3),
+(13, '203', 3),
+(14, '204', 3),
+(15, '205', 3);
 
 -- --------------------------------------------------------
 
@@ -58,6 +69,7 @@ CREATE TABLE `reservations` (
   `date_arrivee` date NOT NULL,
   `date_depart` date NOT NULL,
   `nb_personnes` tinyint(3) UNSIGNED NOT NULL,
+  `tarif_nuit_applique` decimal(8,2) DEFAULT NULL,
   `demande_speciale` text DEFAULT NULL,
   `statut` enum('en_attente','confirmee','annulee') NOT NULL DEFAULT 'en_attente'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -121,7 +133,8 @@ CREATE TABLE `utilisateurs` (
 --
 
 INSERT INTO `utilisateurs` (`id`, `nom`, `email`, `mot_de_passe_hash`, `role`) VALUES
-(1, 'Admin Test', 'admin@example.com', '$2y$12$ZOo/EvjR1SfQPHq2scJBleePiYTRX2k/IsVdT2R0K1fiy6Iq51lsK', 'admin');
+(1, 'Admin Test', 'admin@royalazurhotel.ma', '$2y$12$J3QSby2S077tQCJ4PSmKgurFRyNgC9.avpHF7dl.0TsMwxulPAgqO', 'admin'),
+(2, 'Camille Démo', 'client@example.com', '$2y$12$m/zOk6wGKke.cAiChRnPQO8jHHhWsk7N.jyyrJ2QkvI9Sn4XVFG86', 'client');
 
 --
 -- Index pour les tables déchargées
@@ -165,7 +178,7 @@ ALTER TABLE `utilisateurs`
 -- AUTO_INCREMENT pour la table `chambres`
 --
 ALTER TABLE `chambres`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT pour la table `reservations`
@@ -183,7 +196,7 @@ ALTER TABLE `types_chambres`
 -- AUTO_INCREMENT pour la table `utilisateurs`
 --
 ALTER TABLE `utilisateurs`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- Contraintes pour les tables déchargées
@@ -209,6 +222,12 @@ CREATE TABLE messages_contact (
   message TEXT NOT NULL,
   date_envoi TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+-- Tarifs des séjours d’exemple, en DH.
+UPDATE reservations r
+JOIN chambres c ON c.id = r.chambre_id
+JOIN types_chambres t ON t.id = c.type_chambre_id
+SET r.tarif_nuit_applique = t.tarif_nuit
+WHERE r.tarif_nuit_applique IS NULL;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -9,6 +9,7 @@
         Royal Azur Hotel - Contact
     </title>
     <link href="css/style.css?v=3" rel="stylesheet" />
+    <link rel="stylesheet" href="css/compte.css?v=1">
 </head>
 
 <body>

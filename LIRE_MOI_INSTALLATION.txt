@@ -9,7 +9,8 @@ ROYAL AZUR HOTEL — Installation locale sans écraser la copie actuelle
 4. Site : http://localhost/DevWeb/hotel_php/
    Admin : http://localhost/DevWeb/hotel_php/admin/reservations.php
 
-Voir README.md pour le compte de démonstration. Les 10 exemples sont déjà inclus.
+Voir README.md pour les comptes administrateur et membre.
+Les 10 réservations de démonstration et les 15 chambres sont déjà incluses.
 La base royal_azur_hotel initiale n’est ni utilisée ni supprimée.
 
 POUR GITHUB ET CLASSROOM
@@ -21,3 +22,12 @@ POUR GITHUB ET CLASSROOM
 - Ouvrir https://github.com/BANVIPRECIEUX/Royal-Azur-Hotel en navigation privée et vérifier les fichiers.
 - Un membre du groupe remet séparément sur Classroom le groupe, les noms des membres, la description,
   l’URL du dépôt et le compte de test demandé. Ne saisir que les identifiants de démonstration.
+
+MISE À JOUR SUR UNE BASE DÉJÀ INSTALLÉE
+- Dans phpMyAdmin, sélectionner hotel_royal_azur et importer sql/mise_a_jour.sql.
+- Ne pas réimporter sql/base.sql dans une base qui contient déjà des données.
+- La mise à jour ajoute 11 chambres à la base d’origine (total : 5 par type),
+  sans changer les réservations existantes.
+- Comptes locaux : admin@royalazurhotel.ma / admin2026 et client@example.com / client2026.
+- Si l’ancien compte a été communiqué à l’enseignante, mettre à jour le
+  commentaire privé du devoir avec ces identifiants de démonstration.

@@ -78,7 +78,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $sejours = [];
 if ($clientId > 0) {
     $q = $pdo->prepare(
-        'SELECT r.id, r.date_arrivee, r.date_depart, r.statut, t.nom
+        'SELECT r.id, r.date_arrivee, r.date_depart, r.statut, t.nom,
+                DATEDIFF(r.date_depart, r.date_arrivee) * r.tarif_nuit_applique AS total
          FROM reservations r JOIN chambres c ON c.id = r.chambre_id
          JOIN types_chambres t ON t.id = c.type_chambre_id
          WHERE r.utilisateur_id = :id ORDER BY r.id DESC'
@@ -91,37 +92,58 @@ $statuts = ['en_attente' => 'En attente', 'confirmee' => 'Confirmée', 'annulee'
 <!DOCTYPE html>
 <html lang="fr">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mon compte - Royal Azur Hotel</title><link rel="stylesheet" href="css/style.css?v=4"></head>
+<title>Mon compte - Royal Azur Hotel</title><link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/compte.css?v=1"></head>
 <body>
 <?php require __DIR__ . '/includes/header.php'; ?>
 <main>
-<section class="titre-page"><h2>Mon compte</h2><p>Connectez-vous pour retrouver vos réservations.</p></section>
-<section class="page-reservation"><div class="bloc-reservation"><div class="bloc-formulaire">
-    <?php if ($message !== ''): ?><p role="status"><?= e($message) ?></p><?php endif; ?>
-    <?php if ($erreur !== ''): ?><p role="alert"><?= e($erreur) ?></p><?php endif; ?>
+<section class="titre-page">
     <?php if ($clientId > 0): ?>
-        <h3>Bonjour <?= e($_SESSION['hotel_client_nom']) ?></h3>
-        <a class="btn-principal" href="reservation.php">Réserver une chambre</a>
-        <h3>Mes réservations</h3>
-        <?php if (!$sejours): ?><p>Aucune réservation liée à ce compte.</p><?php endif; ?>
-        <ul>
-            <?php foreach ($sejours as $sejour): ?>
-                <li>N° <?= (int) $sejour['id'] ?> · <?= e($sejour['nom']) ?> ·
-                    <?= e($sejour['date_arrivee']) ?> au <?= e($sejour['date_depart']) ?> · <?= e($statuts[$sejour['statut']] ?? '') ?></li>
-            <?php endforeach; ?>
-        </ul>
-        <form class="formulaire-reservation" method="post" action="compte.php">
-            <input type="hidden" name="csrf" value="<?= e(jeton('csrf_compte')) ?>">
-            <input type="hidden" name="action" value="deconnexion">
-            <button class="btn-envoyer" type="submit">Se déconnecter</button>
-        </form>
+        <h2>Bonjour, <?= e($_SESSION['hotel_client_nom'] ?? '') ?></h2>
+        <p>Retrouvez votre profil et vos réservations.</p>
+    <?php else: ?>
+        <h2>Mon compte</h2><p>Connectez-vous pour retrouver vos réservations.</p>
+    <?php endif; ?>
+</section>
+<section class="page-reservation"><div class="bloc-reservation"><div class="bloc-formulaire">
+    <?php if ($message !== ''): ?><p class="compte-info" role="status"><?= e($message) ?></p><?php endif; ?>
+    <?php if ($erreur !== ''): ?><p class="compte-erreur" role="alert"><?= e($erreur) ?></p><?php endif; ?>
+    <?php if ($clientId > 0): ?>
+        <section class="compte-section" id="mon-profil" aria-labelledby="titre-profil">
+            <h3 id="titre-profil">Mon profil</h3>
+            <p><?= e($_SESSION['hotel_client_nom'] ?? '') ?></p>
+            <p><?= e($_SESSION['hotel_client_email'] ?? '') ?></p>
+        </section>
+        <section class="compte-section" id="mes-reservations" aria-labelledby="titre-sejours">
+            <h3 id="titre-sejours">Mes réservations</h3>
+            <?php if (!$sejours): ?>
+                <p>Aucune réservation liée à ce compte.</p>
+            <?php else: ?>
+                <ul class="compte-sejours">
+                    <?php foreach ($sejours as $sejour): ?>
+                        <li>
+                            <div class="compte-sejour-entete">
+                                <strong><?= e($sejour['nom']) ?> · R<?= str_pad((string) $sejour['id'], 3, '0', STR_PAD_LEFT) ?></strong>
+                                <span class="compte-statut compte-statut-<?= e($sejour['statut']) ?>"><?= e($statuts[$sejour['statut']] ?? 'Non renseigné') ?></span>
+                            </div>
+                            <p>Du <?= e(implode('/', array_reverse(explode('-', $sejour['date_arrivee'])))) ?>
+                                au <?= e(implode('/', array_reverse(explode('-', $sejour['date_depart'])))) ?></p>
+                            <?php if ($sejour['statut'] !== 'annulee'): ?>
+                                <p><strong>Total du séjour :</strong> <?= $sejour['total'] === null ? 'Non renseigné' : e(prix($sejour['total'])) ?></p>
+                            <?php endif; ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            <?php endif; ?>
+            <a class="btn-principal" href="reservation.php">Réserver une chambre</a>
+        </section>
     <?php else: ?>
         <h3><?= $mode === 'inscription' ? 'Inscription' : 'Connexion' ?></h3>
         <form class="formulaire-reservation" method="post" action="compte.php">
             <input type="hidden" name="csrf" value="<?= e(jeton('csrf_compte')) ?>">
             <input type="hidden" name="action" value="<?= e($mode) ?>">
             <?php if ($mode === 'inscription'): ?>
-                <label for="nom">Nom complet</label><input id="nom" name="nom" value="<?= e($nom) ?>" maxlength="100" required>
+                <label for="nom">Prénom et nom</label><input id="nom" name="nom" value="<?= e($nom) ?>" maxlength="100" required>
             <?php endif; ?>
             <label for="email">E-mail</label><input id="email" name="email" type="email" value="<?= e($email) ?>" maxlength="254" autocomplete="username" required>
             <label for="mdp">Mot de passe</label>

@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/session.php';
 require __DIR__ . '/includes/catalogue.php';
 $catalogue = catalogueChambres($pdo);
 ?>
@@ -12,6 +13,7 @@ $catalogue = catalogueChambres($pdo);
         Royal Azur Hotel - Accueil
     </title>
     <link href="css/style.css?v=3" rel="stylesheet" />
+    <link rel="stylesheet" href="css/compte.css?v=1">
 </head>
 
 <body>

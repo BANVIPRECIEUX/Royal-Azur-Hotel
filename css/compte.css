@@ -1,0 +1,40 @@
+.menu-client { position: relative; }
+.menu-client summary {
+    display: flex; align-items: center; gap: .45rem; cursor: pointer;
+    color: white; list-style: none; padding: .3rem .45rem; border-radius: .4rem;
+}
+.menu-client summary::-webkit-details-marker { display: none; }
+.menu-client summary:hover, .menu-client[open] summary { background: #294768; }
+.menu-client summary:focus-visible { outline: 2px solid #d4a63a; }
+.initiales-client {
+    display: grid; place-items: center; width: 1.9rem; height: 1.9rem;
+    border-radius: 50%; background: #d4a63a; color: #102b4e; font-weight: bold;
+}
+.prenom-client {
+    max-width: 7rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.liens-client {
+    position: absolute; right: 0; top: calc(100% + .35rem); z-index: 1;
+    width: 11rem; padding: .35rem; border: 1px solid #d4dce7; border-radius: .5rem;
+    background: white; box-shadow: 0 .4rem 1rem #102b4e33;
+}
+.liens-client a, .liens-client button {
+    display: block; width: 100%; padding: .55rem .65rem; border: 0; border-radius: .3rem;
+    text-align: left; color: #102b4e; background: transparent; font: inherit; cursor: pointer;
+}
+.liens-client a:hover, .liens-client button:hover, .liens-client :focus-visible {
+    background: #eaf0f7;
+}
+.compte-section { scroll-margin-top: 10rem; margin: 1rem 0; overflow-wrap: anywhere; }
+.compte-sejours { list-style: none; margin: 0 0 1rem; padding: 0; }
+.compte-sejours > li { padding: .85rem; border: 1px solid #cfd9e6; border-radius: .6rem; margin: .65rem 0; }
+.compte-sejour-entete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem 1rem; }
+.compte-statut { background: #fff4d6; border-radius: 1rem; padding: .15rem .6rem; color: #644300; }
+.compte-statut-confirmee, .compte-info { background: #e6f4ec; color: #215a3c; }
+.compte-statut-annulee, .compte-erreur { background: #fff0f0; color: #8a2020; }
+.compte-erreur, .compte-info { padding: .65rem .8rem; border: 1px solid currentColor; border-radius: .45rem; }
+@media (max-width: 680px) {
+    .menu-client summary, .liens-client { font-size: 13px; }
+    .liens-client { left: 50%; right: auto; transform: translateX(-50%); }
+    .compte-section { scroll-margin-top: 12rem; }
+}

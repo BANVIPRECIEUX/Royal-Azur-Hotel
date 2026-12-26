@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/includes/session.php';
 require __DIR__ . '/includes/catalogue.php';
 $arrivee = champ($_GET,'arrivee');
 $depart = champ($_GET,'depart');
@@ -18,6 +19,7 @@ $catalogue = $valide ? catalogueChambres($pdo,$arrivee,$depart,$nombre) : catalo
         Royal Azur Hotel - Chambres
     </title>
     <link href="css/style.css?v=3" rel="stylesheet" />
+    <link rel="stylesheet" href="css/compte.css?v=1">
 </head>
 
 <body>
